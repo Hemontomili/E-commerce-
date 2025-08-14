@@ -1,0 +1,208 @@
+<!doctype html>
+
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Cursor Test Store</title>
+  <style>
+    :root {
+      --bg: #0b0f14;
+      --card: #131a22;
+      --text: #eaf1ff;
+      --muted: #a8b3c7;
+      --accent: #4da3ff;
+      --accent-2: #00e0a4;
+      --danger: #ff5b6e;
+      --ring: rgba(77,163,255,0.45);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, "Noto Sans", "Helvetica Neue", Arial, "Apple Color Emoji", "Segoe UI Emoji";
+      color: var(--text);
+      background: radial-gradient(1200px 800px at 20% -10%, rgba(77,163,255,.08), transparent),
+                  radial-gradient(900px 600px at 120% 10%, rgba(0,224,164,.08), transparent),
+                  var(--bg);
+      line-height: 1.45;
+    }
+    header {
+      position: sticky; top: 0; z-index: 20;
+      backdrop-filter: blur(6px);
+      background: color-mix(in oklab, var(--bg) 75%, transparent);
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+    .container { max-width: 1100px; margin: 0 auto; padding: 14px 16px; }
+    .row { display: flex; align-items: center; gap: 12px; }
+    .space { flex: 1; }
+    .brand { font-weight: 700; letter-spacing: .5px; }
+    .pill {
+      display: inline-flex; align-items: center; gap: 8px;
+      border: 1px solid rgba(255,255,255,.12);
+      padding: 8px 12px; border-radius: 999px;
+      background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.02));
+    }
+    .badge { font-size: 12px; color: var(--muted); }
+    .ring { outline: 2px solid transparent; outline-offset: 2px; transition: .2s;
+            box-shadow: 0 0 0 0 transparent; }
+    .ring:focus-visible { box-shadow: 0 0 0 4px var(--ring); }.hero { padding: 32px 16px 8px; text-align: center; }
+.hero h1 { margin: 8px 0; font-size: clamp(22px, 3.2vw + 12px, 36px); }
+.hero p { margin: 6px 0 0; color: var(--muted); }
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 14px; padding: 16px;
+  max-width: 1100px; margin: 0 auto 40px;
+}
+.card {
+  grid-column: span 12;
+  background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.02));
+  border: 1px solid rgba(255,255,255,.08);
+  border-radius: 18px; overflow: hidden;
+}
+@media (min-width: 640px) { .card { grid-column: span 6; } }
+@media (min-width: 980px) { .card { grid-column: span 4; } }
+
+.card .img {
+  aspect-ratio: 16/10; background: #0d1218;
+  display: grid; place-items: center; font-size: 36px; color: #99a7bf;
+}
+.card .body { padding: 14px; }
+.title { font-weight: 600; margin: 2px 0 6px; }
+.desc { font-size: 14px; color: var(--muted); margin-bottom: 10px; min-height: 38px; }
+.price { font-weight: 700; }
+.strike { color: #92a0b9aa; text-decoration: line-through; margin-left: 8px; font-weight: 500; }
+.btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 10px 12px; border-radius: 12px; cursor: pointer; user-select: none;
+  border: 1px solid rgba(255,255,255,.14);
+  background: linear-gradient(180deg, rgba(77,163,255,.22), rgba(77,163,255,.05));
+  font-weight: 600;
+}
+.btn.secondary { background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.02)); }
+.btn.danger { background: linear-gradient(180deg, rgba(255,91,110,.22), rgba(255,91,110,.05)); border-color: rgba(255,91,110,.4); }
+
+.toolbar { position: fixed; right: 16px; bottom: 16px; display: grid; gap: 10px; }
+.floating {
+  background: var(--card);
+  border: 1px solid rgba(255,255,255,.10);
+  border-radius: 14px; padding: 10px 12px; display: inline-flex; gap: 10px; align-items: center;
+  box-shadow: 0 10px 30px rgba(0,0,0,.35);
+}
+.dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent-2); display: inline-block; }
+.cart-count { font-weight: 700; }
+
+footer { text-align: center; color: var(--muted); padding: 40px 0 60px; font-size: 13px; }
+code.k { padding: 2px 6px; border-radius: 6px; background: #0f151d; border: 1px solid rgba(255,255,255,.08); }
+
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container row">
+      <div class="pill brand">UHDT Mobile Parts</div>
+      <div class="space"></div>
+      <div class="pill" aria-live="polite"><span class="dot"></span> <span>Cart:</span> <span id="cartCount" class="cart-count">0</span></div>
+    </div>
+  </header>  <section class="hero">
+    <h1>Welcome 👋 — This is your Cursor test project</h1>
+    <p>Static single‑file store demo. Add items to cart and open the mini‑cart to verify JS works.</p>
+  </section>  <main class="grid" id="grid"></main>  <div class="toolbar">
+    <div class="floating">
+      <button id="viewCart" class="btn secondary ring" title="Open cart">🛒 View Cart</button>
+      <button id="clearCart" class="btn danger ring" title="Clear cart">✖ Clear</button>
+      <button id="checkout" class="btn ring" title="Fake checkout">💳 Checkout</button>
+    </div>
+  </div>  <footer>
+    <p>Built for <code class="k">Cursor</code> quick test. No backend needed.</p>
+  </footer>  <template id="cardTpl">
+    <article class="card">
+      <div class="img" data-img>📦</div>
+      <div class="body">
+        <div class="title" data-title></div>
+        <div class="desc" data-desc></div>
+        <div class="row" style="justify-content: space-between; margin-top: 6px;">
+          <div>
+            <span class="price" data-price></span>
+            <span class="strike" data-mrp></span>
+          </div>
+          <button class="btn ring" data-add>＋ Add</button>
+        </div>
+      </div>
+    </article>
+  </template>  <script>
+    const products = [
+      { id: 'case-01', title: 'Shockproof Case (RN7 Pro)', desc: 'Matte finish, raised bezels.', price: 199, mrp: 399, emoji: '📱' },
+      { id: 'display-01', title: 'Display Panel – RN7 Pro', desc: 'AAA quality, 6.3" IPS.', price: 3299, mrp: 3899, emoji: '🖥️' },
+      { id: 'cable-01', title: 'USB‑C Fast Cable 1m', desc: '3A charging, braided.', price: 149, mrp: 249, emoji: '🔌' },
+      { id: 'battery-01', title: 'Replacement Battery', desc: '4000 mAh tested.', price: 999, mrp: 1299, emoji: '🔋' },
+      { id: 'glass-01', title: 'Tempered Glass (2‑pack)', desc: '9H edge‑to‑edge.', price: 129, mrp: 199, emoji: '🛡️' },
+      { id: 'speaker-01', title: 'Earpiece Speaker', desc: 'Original grade spare.', price: 249, mrp: 349, emoji: '🔈' },
+    ];
+
+    const grid = document.getElementById('grid');
+    const tpl = document.getElementById('cardTpl');
+
+    function money(n){ return '₹ ' + n.toLocaleString('en-IN'); }
+
+    // render products
+    products.forEach(p => {
+      const node = tpl.content.cloneNode(true);
+      node.querySelector('[data-title]').textContent = p.title;
+      node.querySelector('[data-desc]').textContent = p.desc;
+      node.querySelector('[data-price]').textContent = money(p.price);
+      node.querySelector('[data-mrp]').textContent = money(p.mrp);
+      node.querySelector('[data-img]').textContent = p.emoji;
+      node.querySelector('[data-add]').addEventListener('click', () => addToCart(p.id));
+      grid.appendChild(node);
+    });
+
+    // cart logic (localStorage)
+    const STORAGE_KEY = 'cursor-test-cart-v1';
+    const cartCountEl = document.getElementById('cartCount');
+    const viewBtn = document.getElementById('viewCart');
+    const clearBtn = document.getElementById('clearCart');
+    const checkoutBtn = document.getElementById('checkout');
+
+    function getCart(){
+      try { return JSON.parse(localStorage.getItem(STORAGE_KEY)) || {}; }
+      catch { return {}; }
+    }
+    function setCart(c){ localStorage.setItem(STORAGE_KEY, JSON.stringify(c)); updateCount(); }
+    function addToCart(id){ const c = getCart(); c[id] = (c[id]||0) + 1; setCart(c); pulse(); }
+    function clearCart(){ setCart({}); alert('Cart cleared'); }
+    function updateCount(){
+      const c = getCart();
+      const count = Object.values(c).reduce((a,b)=>a+b,0);
+      cartCountEl.textContent = count;
+    }
+    function pulse(){ cartCountEl.animate([{transform:'scale(1)'},{transform:'scale(1.2)'},{transform:'scale(1)'}], {duration: 250}); }
+
+    viewBtn.addEventListener('click', () => {
+      const c = getCart();
+      if(!Object.keys(c).length) { alert('Cart is empty'); return; }
+      const lines = Object.entries(c).map(([id,qty]) => {
+        const p = products.find(x=>x.id===id);
+        return `${qty} × ${p?.title || id} — ${money(qty*(p?.price||0))}`;
+      });
+      const total = Object.entries(c).reduce((sum,[id,qty]) => {
+        const p = products.find(x=>x.id===id); return sum + qty*(p?.price||0);
+      }, 0);
+      alert('Your cart:\n\n' + lines.join('\n') + `\n\nTotal: ${money(total)}`);
+    });
+
+    clearBtn.addEventListener('click', clearCart);
+
+    checkoutBtn.addEventListener('click', () => {
+      const c = getCart();
+      const total = Object.entries(c).reduce((sum,[id,qty]) => {
+        const p = products.find(x=>x.id===id); return sum + qty*(p?.price||0);
+      }, 0);
+      if(total===0) { alert('Add something first 🙂'); return; }
+      alert('This is a front‑end demo.\n\nHere you would open Razorpay / UPI.');
+    });
+
+    updateCount();
+  </script></body>
+</html>
