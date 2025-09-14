@@ -1,0 +1,6 @@
+[
+  { "id": "cat_1", "name": "Apparel", "slug": "apparel", "parentId": null },
+  { "id": "cat_2", "name": "Footwear", "slug": "footwear", "parentId": null },
+  { "id": "cat_3", "name": "Electronics", "slug": "electronics", "parentId": null }
+]
+

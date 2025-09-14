@@ -1,0 +1,59 @@
+[
+  {
+    "id": "prod_1",
+    "title": "Classic Cotton T-Shirt",
+    "description": "Soft cotton tee with a classic fit.",
+    "price": 999,
+    "currency": "INR",
+    "categoryId": "cat_1",
+    "images": [
+      "https://picsum.photos/seed/t1/800/800",
+      "https://picsum.photos/seed/t1b/800/800"
+    ],
+    "variants": [
+      {"sku": "TSHIRT-CL-RED-S", "color": "Red", "size": "S", "stock": 10},
+      {"sku": "TSHIRT-CL-RED-M", "color": "Red", "size": "M", "stock": 15}
+    ],
+    "rating": 4.4,
+    "totalReviews": 12,
+    "specs": {"material": "100% Cotton", "wash": "Machine wash cold"}
+  },
+  {
+    "id": "prod_2",
+    "title": "Denim Jeans",
+    "description": "Slim fit denim jeans.",
+    "price": 1799,
+    "currency": "INR",
+    "categoryId": "cat_1",
+    "images": ["https://picsum.photos/seed/j1/800/800"],
+    "variants": [
+      {"sku": "JEANS-SLIM-30", "waist": 30, "length": 32, "stock": 20},
+      {"sku": "JEANS-SLIM-32", "waist": 32, "length": 32, "stock": 18}
+    ],
+    "rating": 4.2,
+    "totalReviews": 8
+  },
+  {
+    "id": "prod_3",
+    "title": "Running Shoes",
+    "description": "Lightweight running shoes.",
+    "price": 2499,
+    "currency": "INR",
+    "categoryId": "cat_2",
+    "images": ["https://picsum.photos/seed/s1/800/800"],
+    "variants": [
+      {"sku": "SHOE-RUN-8", "size": 8, "stock": 12},
+      {"sku": "SHOE-RUN-9", "size": 9, "stock": 10}
+    ],
+    "rating": 4.6,
+    "totalReviews": 20
+  },
+  {"id": "prod_4", "title": "Bluetooth Headphones", "description": "Over-ear, noise isolation.", "price": 2999, "currency": "INR", "categoryId": "cat_3", "images": ["https://picsum.photos/seed/h1/800/800"], "variants": [{"sku": "HEAD-BT-BLK", "color": "Black", "stock": 25}], "rating": 4.1, "totalReviews": 5},
+  {"id": "prod_5", "title": "Smartwatch", "description": "Fitness tracking, notifications.", "price": 3499, "currency": "INR", "categoryId": "cat_3", "images": ["https://picsum.photos/seed/w1/800/800"], "variants": [{"sku": "WATCH-BLK", "color": "Black", "stock": 14}], "rating": 4.3, "totalReviews": 11},
+  {"id": "prod_6", "title": "Cotton Hoodie", "description": "Warm and comfortable.", "price": 1599, "currency": "INR", "categoryId": "cat_1", "images": ["https://picsum.photos/seed/h2/800/800"], "variants": [{"sku": "HOODIE-GRY-M", "color": "Grey", "size": "M", "stock": 9}], "rating": 4.0, "totalReviews": 4},
+  {"id": "prod_7", "title": "Casual Sneakers", "description": "Everyday sneakers.", "price": 2199, "currency": "INR", "categoryId": "cat_2", "images": ["https://picsum.photos/seed/s2/800/800"], "variants": [{"sku": "SNEAK-CAS-9", "size": 9, "stock": 7}], "rating": 4.2, "totalReviews": 9},
+  {"id": "prod_8", "title": "Wireless Earbuds", "description": "Compact with charging case.", "price": 1999, "currency": "INR", "categoryId": "cat_3", "images": ["https://picsum.photos/seed/e1/800/800"], "variants": [{"sku": "EAR-WLS-WHT", "color": "White", "stock": 16}], "rating": 4.5, "totalReviews": 13},
+  {"id": "prod_9", "title": "Sports Shorts", "description": "Breathable fabric.", "price": 799, "currency": "INR", "categoryId": "cat_1", "images": ["https://picsum.photos/seed/ss1/800/800"], "variants": [{"sku": "SHORT-S-RED-L", "color": "Red", "size": "L", "stock": 20}], "rating": 4.1, "totalReviews": 6},
+  {"id": "prod_10", "title": "Trail Running Shoes", "description": "Grip for rough terrain.", "price": 2699, "currency": "INR", "categoryId": "cat_2", "images": ["https://picsum.photos/seed/s3/800/800"], "variants": [{"sku": "SHOE-TRL-10", "size": 10, "stock": 5}], "rating": 4.4, "totalReviews": 10}
+]
+
