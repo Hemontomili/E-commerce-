@@ -1,3 +1,20 @@
+node_modules/
+.DS_Store
+*.log
+dist/
+build/
+.env
+.env.*
+coverage/
+.expo/
+.expo-shared/
+android/
+ios/
+.firebase/
+firebase-debug.log
+**/.vercel/
+**/.netlify/
+
 ### AL ###
 #Template for AL projects for Dynamics 365 Business Central
 #launch.json folder

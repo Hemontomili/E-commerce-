@@ -1,0 +1,9 @@
+{
+  "id": "default",
+  "primaryColor": "#2563eb",
+  "currency": "INR",
+  "supportedLanguages": ["en", "hi"],
+  "razorpay": { "enabled": true },
+  "stripe": { "enabled": true }
+}
+

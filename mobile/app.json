@@ -1,0 +1,35 @@
+{
+  "expo": {
+    "name": "ECom Mobile",
+    "slug": "ecom-mobile",
+    "scheme": "ecommobile",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    
+    "updates": {
+      "fallbackToCacheTimeout": 0
+    },
+    "assetBundlePatterns": ["**/*"],
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.example.ecommobile"
+    },
+    "android": {
+      "package": "com.example.ecommobile",
+      
+      "permissions": ["READ_EXTERNAL_STORAGE", "WRITE_EXTERNAL_STORAGE"]
+    },
+    "web": {
+      "bundler": "metro",
+      "favicon": ""
+    },
+    "plugins": [
+      ["expo-build-properties", {"ios": {"useFrameworks": "static"}}],
+      "expo-notifications"
+    ],
+    "extra": {
+      "eas": {"projectId": "TODO_SET_EAS_PROJECT_ID"}
+    }
+  }
+}
+

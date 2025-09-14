@@ -1,0 +1,19 @@
+[
+  {
+    "code": "WELCOME10",
+    "type": "percent",
+    "value": 10,
+    "minOrder": 999,
+    "active": true,
+    "expiresAt": null
+  },
+  {
+    "code": "FLAT200",
+    "type": "flat",
+    "value": 200,
+    "minOrder": 1499,
+    "active": true,
+    "expiresAt": null
+  }
+]
+
